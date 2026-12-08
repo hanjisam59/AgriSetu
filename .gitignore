@@ -1,0 +1,40 @@
+
+# Node.js dependencies
+**/node_modules/
+
+# Frontend build
+Frontend/dist/
+Frontend/.vite/
+
+# Environment variables
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Python cache
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Logs
+*.log
+npm-debug.log*
+
+# VS Code - retain shared settings
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+
+# OS files
+.DS_Store
+Thumbs.db

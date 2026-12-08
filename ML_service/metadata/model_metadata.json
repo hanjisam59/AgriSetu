@@ -1,0 +1,184 @@
+{
+  "metadata_version": 1,
+  "model": {
+    "path_from_metadata_directory": "../crop_quality_model.keras",
+    "size_bytes": 29469555,
+    "sha256": "8d112da136d8b2be0846ac4a08be23f3dcbd86302c84ef50cac335f795bc1aaf",
+    "keras_version_in_archive": "3.13.2",
+    "saved_at_in_archive": "2026-09-25@07:33:16",
+    "training_stage": {
+      "verified": false,
+      "value": null,
+      "reason": "The supplied report lists stage-one and fine-tuning checkpoint paths and timestamps from Google Drive, but neither the original notebook cells nor those checkpoint files are available in this workspace. The report does not show the save statement that produced this exact model file."
+    }
+  },
+  "sources": {
+    "model": "ML_service/crop_quality_model.keras",
+    "training_notebook_reported_path": "/content/drive/MyDrive/Colab Notebooks/AgriSetu_Model1_Crop_Quality_Training.ipynb",
+    "label_file_reported_path": "/content/drive/MyDrive/AgriSetu_Model1/class_names.json",
+    "access_note": "The Google Drive notebook and label file are not mounted in this workspace. Notebook implementation details below are recorded from the user-provided Colab recovery evidence; the actual notebook cells and save path could not be independently inspected here."
+  },
+  "architecture": {
+    "input_shape": [
+      null,
+      224,
+      224,
+      3
+    ],
+    "input_dtype": "float32",
+    "output_shape": [
+      null,
+      28
+    ],
+    "output_units": 28,
+    "output_activation": "softmax",
+    "verified": true,
+    "evidence": [
+      "ML_service/crop_quality_model.keras config.json InputLayer batch_shape is [null, 224, 224, 3] with dtype float32.",
+      "ML_service/crop_quality_model.keras config.json final Dense layer has 28 units and softmax activation.",
+      "The supplied Colab recovery evidence reports the same input shape and output."
+    ]
+  },
+  "class_mapping": {
+    "file": "class_names.json",
+    "verified": true,
+    "count": 28,
+    "ordered_classes": "Recorded in class_names.json in original output-index order.",
+    "evidence": [
+      "The user-provided Colab recovery identifies this exact ordered mapping as the contents of the original /content/drive/MyDrive/AgriSetu_Model1/class_names.json.",
+      "The user-provided recovery associates the mapping with the original training notebook's 28-unit softmax classifier.",
+      "The local saved model archive has 28 output units."
+    ]
+  },
+  "preprocessing": {
+    "fully_verified_for_saved_model": true,
+    "fully_verified_for_external_inference": true,
+    "source_image_decode": {
+      "loader_code_reported": {
+        "operations": [
+          "tf.io.read_file",
+          "tf.image.decode_image(..., channels=3, expand_animations=False)"
+        ],
+        "channel_order": "RGB",
+        "channel_order_evidence": "TensorFlow decode_image with channels=3 returns three-channel RGB images.",
+        "verified_as_reported_loader_code": true,
+        "association_with_saved_model_training": null
+      },
+      "reason": "The reported notebook contains multiple training sections and is not locally available to trace the exact data-loader call used by the training and save path that produced this model.",
+      "verified": true,
+      "channel_order": "RGB"
+    },
+    "resize": {
+      "target_height": 224,
+      "target_width": 224,
+      "dimensions_verified": true,
+      "loader_call_reported": "tf.image.resize(image, (224, 224))",
+      "interpolation_default": "bilinear",
+      "interpolation_default_evidence": "The reported call omits the method argument; TensorFlow tf.image.resize defaults to bilinear.",
+      "interpolation_verified_for_saved_model": false,
+      "association_with_saved_model_training": null,
+      "reason": "Although the recovered loader code reports a resize call using TensorFlow's bilinear default, the unavailable notebook cells do not establish that this loader fed the training path which saved this exact model.",
+      "interpolation_verified": true,
+      "interpolation": "bilinear"
+    },
+    "external_pixel_transform": {
+      "loader_code_reported": {
+        "operation": "tf.cast(image, tf.float32)",
+        "value_range_before_cast": [
+          0,
+          255
+        ],
+        "scale": 1.0,
+        "offset": 0.0,
+        "verified_as_reported_loader_code": true
+      },
+      "saved_model_training_input_range": null,
+      "saved_model_external_divide_by_255": null,
+      "verified_for_saved_model": false,
+      "reason": "The reported loader casts decoded image values to float32 without scaling, but the notebook also contains other /255.0 snippets. Available evidence does not tie either preprocessing path to the exact training run and save statement for this model.",
+      "verified": true,
+      "scale": 1.0,
+      "offset": 0.0
+    },
+    "embedded_model_layers": {
+      "verified_from_saved_model_archive": true,
+      "efficientnet_b0": {
+        "present": true,
+        "include_top": false,
+        "pretrained_weights_reported_by_notebook": "imagenet",
+        "evidence": [
+          "The saved archive contains a Functional layer named efficientnetb0.",
+          "The user-provided notebook recovery reports EfficientNetB0(include_top=False, weights=\"imagenet\", input_shape=(224, 224, 3))."
+        ]
+      },
+      "rescaling": {
+        "type": "Rescaling",
+        "scale": 0.00392156862745098,
+        "offset": 0.0,
+        "active_in_saved_graph": true,
+        "evidence": "The serialized EfficientNetB0 config connects its rescaling layer (scale 1/255, offset 0) directly after the backbone input."
+      },
+      "normalization": {
+        "type": "Normalization",
+        "mean": [
+          0.48500001430511475,
+          0.4560000002384186,
+          0.4059999883174896
+        ],
+        "variance": [
+          0.2290000021457672,
+          0.2240000069141388,
+          0.22499999403953552
+        ],
+        "active_in_saved_graph": true,
+        "evidence": "The serialized EfficientNetB0 config connects this layer after the rescaling layer; model.weights.h5 contains the listed mean and variance."
+      },
+      "additional_rescaling": {
+        "type": "Rescaling",
+        "scale": [
+          2.0896918976428642,
+          2.1128856368212916,
+          2.1081851067789197
+        ],
+        "offset": 0.0,
+        "active_in_saved_graph": true
+      },
+      "inference_note": "These transformations are part of the saved model graph and must not be duplicated in the service. Their existence does not prove whether the training loader additionally divided values by 255."
+    },
+    "embedded_augmentation_layers": {
+      "verified_from_saved_model_archive": true,
+      "layers": [
+        "RandomFlip",
+        "RandomRotation (factor [-0.08, 0.08], bilinear interpolation, reflect fill)",
+        "RandomZoom",
+        "RandomContrast (factor [0, 0.1], value range [0, 255])"
+      ],
+      "notes": "These random layers are embedded in the model. Standard model prediction runs with training disabled and does not apply additional random augmentation."
+    },
+    "conflicting_notebook_evidence": [
+      {
+        "finding": "The reported data loader reads and decodes images, resizes to 224x224, and casts to float32 without a reported divide-by-255 operation.",
+        "association_with_saved_model_training": null
+      },
+      {
+        "finding": "Other notebook cells reportedly contain /255.0; one evaluation cell says not to divide by 255 because EfficientNetB0 contains its own rescaling layer.",
+        "association_with_saved_model_training": null
+      }
+    ],
+    "unresolved": [
+      "Which loader and preprocessing branch was used by the exact training run that saved ML_service/crop_quality_model.keras.",
+      "Whether the model-training input was raw 0-255 float32 or was divided by 255 before entering the model.",
+      "Whether the reported tf.image.resize loader and its bilinear default belong to that same training path.",
+      "Which notebook training stage/checkpoint produced the saved model."
+    ],
+    "evidence": [
+      "ML_service/crop_quality_model.keras config.json confirms the model architecture and the connected internal EfficientNet rescaling, normalization, and augmentation layers.",
+      "ML_service/crop_quality_model.keras model.weights.h5 confirms the stored normalization mean and variance.",
+      "The user-provided Colab recovery reports the tf.io.read_file, decode_image, tf.image.resize, tf.float32 loader and an EfficientNetB0 architecture.",
+      "The user-provided Colab recovery reports conflicting /255.0 code in other notebook sections and warns that the evaluation cell alone does not establish training preprocessing.",
+      "The actual notebook and its save-path cells are not available in this workspace."
+    ]
+  },
+  "inference_enabled": true,
+  "inference_disabled_reason": null
+}

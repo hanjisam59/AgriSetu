@@ -1,0 +1,8 @@
+fastapi>=0.110,<1
+uvicorn[standard]>=0.29,<1
+python-multipart>=0.0.9
+Pillow>=10,<13
+numpy>=1.26,<3
+tensorflow>=2.16,<3
+catboost>=1.2,<2
+pandas>=2.0,<4
